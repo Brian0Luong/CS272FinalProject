@@ -1,0 +1,5 @@
+method,episodes,successful_merges,requests_per_episode,mean_steps_to_merge
+No communication,300,230,0.00,3.00
+Random,300,215,2.63,3.03
+Full communication,300,228,12.67,3.04
+PPO,300,252,0.47,3.41

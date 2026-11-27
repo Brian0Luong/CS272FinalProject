@@ -62,6 +62,42 @@ The evaluator uses 50 seeds per scenario (11–60), for 300 episodes per method 
 
 PPO trained at cost 1.0 matched the 0.1 policy's merge success while using **40% fewer bits per episode**. The free policy achieved the highest merge success. Net reward includes the communication charge at the listed price, so use merge success and bits to compare the bandwidth tradeoff across prices.
 
+### Additional metrics at cost 0.1
+
+Run from the project root using the saved PPO checkpoint:
+
+```powershell
+python .\evaluate_extra_metrics.py
+```
+
+[Summary CSV](results/extra_metrics_cost_0p1.csv)
+
+| Method | Mean requests per episode | Mean steps to merge |
+|---|---:|---:|
+| No communication | 0.00 | 3.00 |
+| Uniform random | 2.63 | 3.03 |
+| Full communication | 12.67 | 3.04 |
+| PPO | 0.47 | 3.41 |
+
+Merge steps are averaged over successful episodes only. Full communication counts each of the four messages it asks for per driving step as a separate request.
+
+### Shared 512-bit communication cap
+
+PPO and uniform random were evaluated on the same 300 scenario–seed pairs at cost 0.1. Both had a limit of 512 transmitted bits per episode.
+
+```powershell
+python .\evaluate_equal_cap.py --cap 512 --cost 0.1 --output .\results\eval_equal_cap_512_cost_0.1.csv
+```
+
+[Per-episode results CSV](results/eval_equal_cap_512_cost_0.1.csv)
+
+| Method | Merge success | Mean bits per episode |
+|---|---:|---:|
+| Uniform random | 75.3% | 300.3 |
+| PPO | 81.7% | 70.1 |
+
+PPO completed 19 more merges while using fewer bits on average. Both methods had the same cap; their actual bandwidth use differed.
+
 ## Files and training
 
 | What | Where |
@@ -71,7 +107,7 @@ PPO trained at cost 1.0 matched the 0.1 policy's merge success while using **40%
 | World model and MPC | [world_model.py](world_model.py), [train_world_model.py](train_world_model.py), [mpc_planner.py](mpc_planner.py) |
 | Raw training data and collector | [driving_dataset.npz](driving_dataset.npz), [collect_data.py](collect_data.py) |
 | Trained models | [world_model.keras](world_model.keras) and the PPO checkpoint paths above |
-| Evaluation | [evaluate_ppo.py](evaluate_ppo.py), [full_communication.py](full_communication.py), [eval_mpc.py](eval_mpc.py) |
+| Evaluation | [evaluate_ppo.py](evaluate_ppo.py), [full_communication.py](full_communication.py), [eval_mpc.py](eval_mpc.py), [evaluate_extra_metrics.py](evaluate_extra_metrics.py), [evaluate_equal_cap.py](evaluate_equal_cap.py) |
 
 To retrain PPO with the included world model, run `python myrunner.py` for cost 0.1 or `python train_costs.py` for costs 0.0 and 1.0. To retrain the world model from the included dataset, run `python train_world_model.py`; it replaces `world_model.keras`.
 
