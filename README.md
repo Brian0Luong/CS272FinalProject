@@ -102,12 +102,13 @@ PPO completed 19 more merges while using fewer bits on average. Both methods had
 
 | What | Where |
 |---|---|
-| Driving environment and scenario checks | [environment.py](environment.py), [check_coop_environment.py](check_coop_environment.py) |
-| PPO request agent and training entry points | [agent.py](agent.py), [myrunner.py](myrunner.py), [train_costs.py](train_costs.py) |
-| World model and MPC | [world_model.py](world_model.py), [train_world_model.py](train_world_model.py), [mpc_planner.py](mpc_planner.py) |
+| Environment code | [environment.py](environment.py) — driving simulation, traffic scenarios, LiDAR, and neighbor communication |
+| Agent code | [agent.py](agent.py) — PPO request policy and training loop; [mpc_planner.py](mpc_planner.py) — MPC driving planner; [world_model.py](world_model.py) — world model code |
+| Trained models | [World model](world_model.keras); PPO checkpoints: [cost 0.0](cost_runs/cost_0/request_policy_smoke.zip), [cost 0.1](request_policy_smoke.zip), [cost 1.0](cost_runs/cost_1/request_policy_smoke.zip) |
 | Raw training data and collector | [driving_dataset.npz](driving_dataset.npz), [collect_data.py](collect_data.py) |
-| Trained models | [world_model.keras](world_model.keras) and the PPO checkpoint paths above |
-| Evaluation | [evaluate_ppo.py](evaluate_ppo.py), [full_communication.py](full_communication.py), [eval_mpc.py](eval_mpc.py), [evaluate_extra_metrics.py](evaluate_extra_metrics.py), [evaluate_equal_cap.py](evaluate_equal_cap.py) |
+| Training scripts | [train_world_model.py](train_world_model.py) — world model training; [myrunner.py](myrunner.py) — PPO training at cost 0.1; [train_costs.py](train_costs.py) — PPO training at costs 0.0 and 1.0 |
+| Scenario checks | [check_coop_environment.py](check_coop_environment.py) |
+| Evaluation | [evaluate_ppo.py](evaluate_ppo.py) — policy and baseline comparison; [full_communication.py](full_communication.py) — full communication baseline; [eval_mpc.py](eval_mpc.py) — MPC evaluation; [evaluate_extra_metrics.py](evaluate_extra_metrics.py) — request counts and merge steps; [evaluate_equal_cap.py](evaluate_equal_cap.py) — shared communication cap comparison |
 
 To retrain PPO with the included world model, run `python myrunner.py` for cost 0.1 or `python train_costs.py` for costs 0.0 and 1.0. To retrain the world model from the included dataset, run `python train_world_model.py`; it replaces `world_model.keras`.
 
